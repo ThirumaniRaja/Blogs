@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
+import Portfolio from '@/components/portfolio/portfolio'
 import { HomePage } from '@/pages/HomePage'
 import { QuestionsPage } from '@/pages/QuestionsPage'
 import { QuestionDetailPage } from '@/pages/QuestionDetailPage'
@@ -11,6 +12,9 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 function App() {
   return (
     <Routes>
+      {/* Standalone single-page portfolio, rendered without the app navbar/layout */}
+      <Route path="portfolio" element={<Portfolio />} />
+
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="questions" element={<QuestionsPage />} />
