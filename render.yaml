@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: js-interview-prep
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html # must be absolute path; Render ignores paths without a leading slash
