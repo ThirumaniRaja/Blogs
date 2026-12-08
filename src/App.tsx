@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
+import ChaatCorner from '@/components/chaat_corner/ChaatCorner'
 import { Layout } from '@/components/layout/Layout'
 import Portfolio from '@/components/portfolio/portfolio'
 import { HomePage } from '@/pages/HomePage'
@@ -14,6 +15,9 @@ function App() {
     <Routes>
       {/* Standalone single-page portfolio, rendered without the app navbar/layout */}
       <Route path="portfolio" element={<Portfolio />} />
+
+      {/* Standalone Chaat Corner storefront, rendered without the app navbar/layout */}
+      <Route path="chaat-corner" element={<ChaatCorner />} />
 
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
