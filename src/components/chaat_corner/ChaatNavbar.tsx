@@ -1,5 +1,6 @@
 import { Menu as MenuIcon, Phone, X } from 'lucide-react'
 import { useState } from 'react'
+import chaatCornerLogo from '@/assets/chaat_corner/chaat_corner_logo.jpg'
 import { shopInfo } from './chaatCorner.data'
 
 const navLinks = [
@@ -17,9 +18,11 @@ export function ChaatNavbar() {
     <header className="sticky top-0 z-40 border-b border-[#3b1f12]/10 bg-[#fff8ef]/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#home" className="flex items-center gap-2 font-bold text-[#3b1f12]">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#d94724] to-[#f2994a] text-lg">
-            🍲
-          </span>
+          <img
+            src={chaatCornerLogo}
+            alt={`${shopInfo.name} logo`}
+            className="h-9 w-9 rounded-full object-cover"
+          />
           <span>{shopInfo.name}</span>
         </a>
 

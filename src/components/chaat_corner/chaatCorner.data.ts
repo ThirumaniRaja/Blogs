@@ -1,14 +1,14 @@
 // Sample content for the Chaat Corner storefront page.
 // Replace the placeholder address/phone/hours with the real shop details.
-import bhelPuriImg from '@/assets/bhel-puri.webp'
-import dahiPuriImg from '@/assets/dhahi-puri.jpg'
-import misalPavImg from '@/assets/misal-pav.avif'
-import paniPuriImg from '@/assets/pani-puri.jpeg'
-import patticeImg from '@/assets/pattice.jpeg'
-import pavBhajiImg from '@/assets/pav-bhaji.jpg'
-import sevPuriImg from '@/assets/sev-puri.png'
-import sukhaPuriImg from '@/assets/sukha-puri.jpeg'
-import vadaPavImg from '@/assets/vada-pav.jpeg'
+import bhelPuriImg from '@/assets/chaat_corner/bhel-puri.webp'
+import dahiPuriImg from '@/assets/chaat_corner/dhahi-puri.jpg'
+import misalPavImg from '@/assets/chaat_corner/misal-pav.avif'
+import paniPuriImg from '@/assets/chaat_corner/pani-puri.jpeg'
+import patticeImg from '@/assets/chaat_corner/pattice.jpeg'
+import pavBhajiImg from '@/assets/chaat_corner/pav-bhaji.jpg'
+import sevPuriImg from '@/assets/chaat_corner/sev-puri.png'
+import sukhaPuriImg from '@/assets/chaat_corner/sukha-puri.jpeg'
+import vadaPavImg from '@/assets/chaat_corner/vada-pav.jpeg'
 
 export interface MenuItem {
   id: string
@@ -43,8 +43,8 @@ export const shopInfo = {
   instagram: '@chaatcorner.cbe',
   hours: [
     { day: 'Monday', time: 'Closed' },
-    { day: 'Tuesday – Friday', time: '4:00 PM – 10:30 PM' },
-    { day: 'Saturday – Sunday', time: '12:00 PM – 10:30 PM' },
+    { day: 'Tuesday - Friday', time: '4:00 PM - 10:30 PM' },
+    { day: 'Saturday - Sunday', time: '12:00 PM - 10:30 PM' },
   ],
   stats: [
     { label: 'Mumbai Snacks', value: '15+' },
