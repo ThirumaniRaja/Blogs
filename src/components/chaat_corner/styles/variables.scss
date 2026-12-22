@@ -1,0 +1,61 @@
+// Design tokens for the Chaat Corner storefront.
+// Brand palette and type scale mirror the official brand identity in the
+// Chaat Corner master development prompt. Import this once near the page
+// root so every component (Tailwind utility classes and *.module.scss
+// files alike) can reference the same CSS custom properties.
+
+:root {
+  // Brand colours
+  --chaat-primary: #f47721; // Primary orange
+  --chaat-primary-dark: #b83224; // Deep red (hover/active states)
+  --chaat-mustard: #ffc857; // Mustard yellow (accents, ratings)
+  --chaat-cream: #fff8ed; // Cream background
+  --chaat-cream-soft: #fff3e0; // Secondary cream surface (cards, chips)
+  --chaat-dark: #30231c; // Dark brown (headings, primary text)
+  --chaat-muted: #6b4a3a; // Muted brown (secondary text)
+  --chaat-white: #ffffff;
+  --chaat-success: #2f9e44; // Utility colour for "pure veg" / confirmation accents
+  --chaat-success-dark: #268a3b;
+
+  // Typography
+  --chaat-font-heading: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --chaat-font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  // Spacing
+  --chaat-space-1: 0.25rem;
+  --chaat-space-2: 0.5rem;
+  --chaat-space-3: 0.75rem;
+  --chaat-space-4: 1rem;
+  --chaat-space-6: 1.5rem;
+  --chaat-space-8: 2rem;
+  --chaat-space-12: 3rem;
+  --chaat-space-16: 4rem;
+
+  // Border radius
+  --chaat-radius-sm: 0.5rem;
+  --chaat-radius-md: 0.75rem;
+  --chaat-radius-lg: 1rem;
+  --chaat-radius-xl: 1.5rem;
+  --chaat-radius-full: 999px;
+
+  // Shadows
+  --chaat-shadow-sm: 0 1px 2px rgba(48, 35, 28, 0.08);
+  --chaat-shadow-md: 0 8px 20px -6px rgba(48, 35, 28, 0.18);
+  --chaat-shadow-lg: 0 16px 32px -12px rgba(48, 35, 28, 0.28);
+
+  // Transitions
+  --chaat-transition-fast: 150ms ease;
+  --chaat-transition-base: 220ms ease;
+}
+
+// Breakpoints, exposed as SCSS variables for use inside *.module.scss files.
+$chaat-bp-sm: 640px;
+$chaat-bp-md: 768px;
+$chaat-bp-lg: 1024px;
+$chaat-bp-xl: 1280px;
+
+@mixin chaat-respond($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
