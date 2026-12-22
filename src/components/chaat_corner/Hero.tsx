@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { MapPin, MessageCircle } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import { shopInfo } from './chaatCorner.data'
 
 export function Hero() {
@@ -13,46 +13,41 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-[#d94724] shadow-sm">
-            <MapPin size={15} />
-            {shopInfo.city}, {shopInfo.state}
+          <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-[var(--chaat-primary)] shadow-sm">
+            {shopInfo.tagline}
           </p>
 
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#3b1f12] sm:text-5xl lg:text-6xl">
-            {shopInfo.name}
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[var(--chaat-dark)] sm:text-5xl lg:text-6xl">
+            {shopInfo.heroHeadline}
           </h1>
 
-          <h2 className="mt-4 max-w-xl text-lg font-semibold text-[#d94724] sm:text-xl">
-            {shopInfo.tagline}
-          </h2>
-
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#6b3a22]">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--chaat-muted)]">
             {shopInfo.description}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#menu"
-              className="inline-flex items-center gap-2 rounded-full bg-[#d94724] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#c23d1c]"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--chaat-primary)] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[var(--chaat-primary-dark)]"
             >
-              🍽️ View Menu
+              🍽️ Explore Our Menu
             </a>
             <a
               href={`https://wa.me/${shopInfo.whatsapp}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#3b1f12]/15 bg-white px-6 py-3 text-sm font-semibold text-[#3b1f12] transition hover:border-[#d94724] hover:text-[#d94724]"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--chaat-dark)]/15 bg-white px-6 py-3 text-sm font-semibold text-[var(--chaat-dark)] transition hover:border-[var(--chaat-primary)] hover:text-[var(--chaat-primary)]"
             >
               <MessageCircle size={16} />
-              Order on WhatsApp
+              Order Now
             </a>
           </div>
 
           <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-4">
             {shopInfo.stats.map((stat) => (
               <div key={stat.label}>
-                <p className="text-2xl font-extrabold text-[#3b1f12]">{stat.value}</p>
-                <p className="mt-1 text-xs font-medium text-[#6b3a22]">{stat.label}</p>
+                <p className="text-2xl font-extrabold text-[var(--chaat-dark)]">{stat.value}</p>
+                <p className="mt-1 text-xs font-medium text-[var(--chaat-muted)]">{stat.label}</p>
               </div>
             ))}
           </div>

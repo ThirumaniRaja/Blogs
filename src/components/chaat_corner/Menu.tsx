@@ -1,83 +1,195 @@
-import { useState } from 'react'
-import { menu } from './chaatCorner.data'
+import { Search } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { useCart } from '@/context/CartContext'
+import { formatINR } from '@/utils/currencyFormatter'
+import {
+  getItemPrice,
+  getMenuItemsByCategory,
+  menuCategories,
+  type MenuCategoryId,
+  type MenuItem,
+  type MenuSizeOption,
+} from '@/data/menuData'
+import styles from './Menu.module.scss'
 
-function SpiceDots({ level }: { level: 1 | 2 | 3 }) {
+type SortOrder = 'none' | 'low-to-high' | 'high-to-low'
+
+function sortItems(items: MenuItem[], order: SortOrder): MenuItem[] {
+  if (order === 'none') return items
+  const priceOf = (item: MenuItem) => item.price ?? item.sizeOptions?.[0]?.price ?? Number.POSITIVE_INFINITY
+  return [...items].sort((a, b) => (order === 'low-to-high' ? priceOf(a) - priceOf(b) : priceOf(b) - priceOf(a)))
+}
+
+function MenuCard({
+  item,
+  selectedSize,
+  onSelectSize,
+  onAddToCart,
+  justAdded,
+}: {
+  item: MenuItem
+  selectedSize?: MenuSizeOption['label']
+  onSelectSize: (itemId: string, size: MenuSizeOption['label']) => void
+  onAddToCart: (item: MenuItem) => void
+  justAdded: boolean
+}) {
+  const price = getItemPrice(item, selectedSize)
+  const requiresSize = Boolean(item.sizeOptions) && !selectedSize
+  const canAdd = item.availability === 'available' && !requiresSize && (price !== undefined || item.priceNote)
+
   return (
-    <div className="flex items-center gap-1" title={`Spice level ${level}/3`}>
-      {[1, 2, 3].map((n) => (
-        <span key={n} className={`chaat-spice-dot ${n <= level ? 'chaat-spice-dot-active' : ''}`} />
-      ))}
+    <div className={styles.card}>
+      {item.popular && <span className={styles.badgePopular}>Popular</span>}
+
+      <div className={styles.cardTop}>
+        {item.image ? (
+          <img src={item.image} alt={item.name} className={styles.cardImage} loading="lazy" />
+        ) : (
+          <div className={styles.cardImageFallback}>{item.emoji}</div>
+        )}
+        {price !== undefined ? (
+          <p className={styles.price}>{formatINR(price)}</p>
+        ) : (
+          <p className={styles.priceNote}>{item.priceNote}</p>
+        )}
+      </div>
+
+      <h3 className={styles.name}>{item.name}</h3>
+      <p className={styles.description}>{item.description}</p>
+
+      {item.sizeOptions && (
+        <div className={styles.sizeSelector}>
+          {item.sizeOptions.map((option) => (
+            <button
+              key={option.label}
+              type="button"
+              className={`${styles.sizeOption} ${selectedSize === option.label ? styles.sizeOptionActive : ''}`}
+              onClick={() => onSelectSize(item.id, option.label)}
+            >
+              {option.label} · {formatINR(option.price)}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className={styles.cardFooter}>
+        <span className={styles.vegBadge}>● Pure Veg</span>
+        {item.availability === 'available' ? (
+          <button
+            type="button"
+            className={styles.addButton}
+            disabled={!canAdd}
+            title={requiresSize ? 'Select a size first' : undefined}
+            onClick={() => onAddToCart(item)}
+          >
+            {requiresSize ? 'Select Size' : 'Add to Cart'}
+          </button>
+        ) : (
+          <span className={styles.priceNote}>Currently unavailable</span>
+        )}
+      </div>
+      {justAdded && <p className={styles.toast}>Added to cart!</p>}
     </div>
   )
 }
 
 export function Menu() {
-  const [activeCategory, setActiveCategory] = useState(menu[0].id)
-  const category = menu.find((c) => c.id === activeCategory) ?? menu[0]
+  const { addItem } = useCart()
+  const [search, setSearch] = useState('')
+  const [activeCategory, setActiveCategory] = useState<MenuCategoryId | 'all'>('all')
+  const [sortOrder, setSortOrder] = useState<SortOrder>('none')
+  const [selectedSizes, setSelectedSizes] = useState<Record<string, MenuSizeOption['label']>>({})
+  const [addedItemId, setAddedItemId] = useState<string | null>(null)
+
+  const filteredItems = useMemo(() => {
+    const byCategory = getMenuItemsByCategory(activeCategory)
+    const query = search.trim().toLowerCase()
+    const bySearch = query ? byCategory.filter((item) => item.name.toLowerCase().includes(query)) : byCategory
+    return sortItems(bySearch, sortOrder)
+  }, [activeCategory, search, sortOrder])
+
+  const handleSelectSize = (itemId: string, size: MenuSizeOption['label']) => {
+    setSelectedSizes((prev) => ({ ...prev, [itemId]: size }))
+  }
+
+  const handleAddToCart = (item: MenuItem) => {
+    addItem(item, selectedSizes[item.id])
+    setAddedItemId(item.id)
+    window.setTimeout(() => setAddedItemId((current) => (current === item.id ? null : current)), 1600)
+  }
 
   return (
-    <section id="menu" className="chaat-section mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="text-center">
-        <p className="text-sm font-semibold tracking-[0.2em] text-[#d94724] uppercase">Our Menu</p>
-        <h2 className="mt-2 text-3xl font-extrabold text-[#3b1f12] sm:text-4xl">Mumbai Snacks, Coimbatore Style</h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-[#6b3a22]">
-          Pick a category and dig into our chatpata favourites — all 100% vegetarian and made fresh to order.
+    <section id="menu" className={styles.section}>
+      <div className={styles.header}>
+        <p className={styles.kicker}>Our Menu</p>
+        <h2 className={styles.title}>The Actual Chaat Corner Menu</h2>
+        <p className={styles.subtitle}>
+          Search for a dish or browse by category — all 100% vegetarian and made fresh to order.
         </p>
       </div>
 
-      <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-        {menu.map((cat) => (
-          <button
-            key={cat.id}
-            type="button"
-            onClick={() => setActiveCategory(cat.id)}
-            className={`chaat-chip rounded-full px-4 py-2 text-sm font-semibold ${
-              cat.id === activeCategory ? 'chaat-chip-active' : ''
-            }`}
-          >
-            {cat.title}
-          </button>
-        ))}
-      </div>
-
-      <p className="mt-6 text-center text-sm font-medium text-[#6b3a22]">{category.subtitle}</p>
-
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {category.items.map((item) => (
-          <div key={item.id} className="chaat-card relative rounded-2xl p-5">
-            {item.popular && (
-              <span className="chaat-badge-popular absolute -top-2.5 right-4 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide">
-                Popular
-              </span>
-            )}
-            <div className="flex items-start justify-between gap-3">
-              {item.image ? (
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="h-16 w-16 flex-none rounded-xl object-cover"
-                />
-              ) : (
-                <div className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-[#fff3e0] text-2xl">
-                  {item.emoji}
-                </div>
-              )}
-              <p className="text-lg font-bold text-[#d94724]">₹{item.price}</p>
-            </div>
-
-            <h3 className="mt-4 text-base font-bold text-[#3b1f12]">{item.name}</h3>
-            <p className="text-xs font-medium text-[#6b3a22]/70">{item.tamil}</p>
-            <p className="mt-2 text-sm leading-relaxed text-[#6b3a22]">{item.description}</p>
-
-            <div className="mt-4 flex items-center justify-between border-t border-[#3b1f12]/8 pt-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2f9e44]/10 px-2.5 py-1 text-[11px] font-semibold text-[#2f9e44]">
-                ● Pure Veg
-              </span>
-              <SpiceDots level={item.spice} />
-            </div>
+      <div className={styles.controls}>
+        <div className={styles.searchRow}>
+          <div className={styles.searchBar}>
+            <Search size={16} className={styles.searchIcon} />
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search food by name..."
+              aria-label="Search menu items"
+              className={styles.searchInput}
+            />
           </div>
-        ))}
+          <select
+            value={sortOrder}
+            onChange={(event) => setSortOrder(event.target.value as SortOrder)}
+            aria-label="Sort by price"
+            className={styles.sortSelect}
+          >
+            <option value="none">Sort: Default</option>
+            <option value="low-to-high">Price: Low to High</option>
+            <option value="high-to-low">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div className={styles.categoryTabs}>
+          <button
+            type="button"
+            onClick={() => setActiveCategory('all')}
+            className={`${styles.tab} ${activeCategory === 'all' ? styles.tabActive : ''}`}
+          >
+            All
+          </button>
+          {menuCategories.map((category) => (
+            <button
+              key={category.id}
+              type="button"
+              onClick={() => setActiveCategory(category.id)}
+              className={`${styles.tab} ${activeCategory === category.id ? styles.tabActive : ''}`}
+            >
+              {category.title}
+            </button>
+          ))}
+        </div>
       </div>
+
+      {filteredItems.length === 0 ? (
+        <p className={styles.noResults}>No dishes match "{search}". Try a different search or category 🙂</p>
+      ) : (
+        <div className={styles.grid}>
+          {filteredItems.map((item) => (
+            <MenuCard
+              key={item.id}
+              item={item}
+              selectedSize={selectedSizes[item.id]}
+              onSelectSize={handleSelectSize}
+              onAddToCart={handleAddToCart}
+              justAdded={addedItemId === item.id}
+            />
+          ))}
+        </div>
+      )}
     </section>
   )
 }

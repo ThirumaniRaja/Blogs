@@ -1,0 +1,77 @@
+// Scoped styling for the standalone Chaat Corner page.
+@use './styles/variables.scss';
+
+.chaat-page {
+  background-color: var(--chaat-cream);
+  color: var(--chaat-dark);
+  color-scheme: light;
+  font-family: var(--chaat-font-body);
+}
+
+.chaat-page h1,
+.chaat-page h2,
+.chaat-page h3 {
+  font-family: var(--chaat-font-heading);
+}
+
+.chaat-page ::selection {
+  background: rgba(244, 119, 33, 0.25);
+}
+
+.chaat-section {
+  scroll-margin-top: 4.5rem;
+}
+
+.chaat-hero-bg {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 200, 87, 0.3), transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(244, 119, 33, 0.22), transparent 40%),
+    linear-gradient(180deg, var(--chaat-cream-soft) 0%, var(--chaat-cream) 100%);
+}
+
+.chaat-pattern {
+  background-image: radial-gradient(rgba(244, 119, 33, 0.12) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+.chaat-card {
+  background-color: var(--chaat-white);
+  border: 1px solid rgba(48, 35, 28, 0.08);
+  box-shadow: var(--chaat-shadow-sm);
+  transition:
+    transform var(--chaat-transition-base),
+    box-shadow var(--chaat-transition-base),
+    border-color var(--chaat-transition-base);
+}
+
+.chaat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(244, 119, 33, 0.35);
+  box-shadow: var(--chaat-shadow-md);
+}
+
+.chaat-divider {
+  background: linear-gradient(90deg, transparent, rgba(244, 119, 33, 0.4), transparent);
+  height: 1px;
+}
+
+.chaat-marquee {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--chaat-primary),
+    var(--chaat-primary) 14px,
+    var(--chaat-primary-dark) 14px,
+    var(--chaat-primary-dark) 28px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chaat-page *,
+  .chaat-page *::before,
+  .chaat-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
